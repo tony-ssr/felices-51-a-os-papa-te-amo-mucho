@@ -1,23 +1,42 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
-import { Camera, ChevronLeft, ChevronRight, Heart, Images, Sparkles, Users, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Camera, Expand, Images, Sparkles, Users } from 'lucide-react';
+import { useLightbox, type LightboxImageItem } from '../../context/LightboxContext';
 import { PEOPLE_FILTERS, PHOTO_CATEGORIES, PHOTOS } from '../../data/photos';
 import type { PhotoCategory, PhotoItem } from '../../types';
 import { assetUrl } from '../../utils/assets';
-import { CoffeeFieldCanvas } from '../effects/CoffeeFieldCanvas';
+import { KawaiiAnimatedSticker } from '../effects/KawaiiAnimatedSticker';
+import { FluffyClouds } from '../effects/NatureScenery';
 
 const INITIAL_BATCH = 12;
+const WASHI_COLORS = [
+  'bg-[#FAD0D8]/90',
+  'bg-[#FFE07D]/90',
+  'bg-[#BBF7D0]/90',
+  'bg-[#BAE6FD]/90',
+  'bg-[#DDD6FE]/90',
+];
+
+function toLightboxItems(list: PhotoItem[]): LightboxImageItem[] {
+  return list.map((p) => ({
+    id: p.id,
+    src: p.full,
+    title: p.title,
+    dateLabel: p.dateLabel,
+    message: p.message,
+    people: p.people,
+  }));
+}
 
 export const PhotoGallerySection: React.FC = () => {
+  const { openLightbox } = useLightbox();
   const [selectedCategory, setSelectedCategory] = useState<'destacadas' | PhotoCategory | 'todas'>('destacadas');
   const [selectedPerson, setSelectedPerson] = useState<string>('Todos');
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH);
-  const [activePhoto, setActivePhoto] = useState<PhotoItem | null>(null);
-  const carouselRef = useRef<HTMLDivElement | null>(null);
-  const touchStartX = useRef<number | null>(null);
+  const [spotlightIndex, setSpotlightIndex] = useState(0);
 
-  const featuredPhotos = useMemo(() => PHOTOS.filter((p) => p.featured), []);
+  const featuredPhotos = useMemo(() => PHOTOS.filter((p) => p.featured).slice(0, 10), []);
+  const spotlightPhoto = featuredPhotos[spotlightIndex] || featuredPhotos[0];
 
   const filteredPhotos = useMemo(() => {
     return PHOTOS.filter((photo) => {
@@ -49,139 +68,113 @@ export const PhotoGallerySection: React.FC = () => {
     setVisibleCount(INITIAL_BATCH);
   };
 
-  const scrollCarousel = (dir: number) => {
-    if (!carouselRef.current) return;
-    carouselRef.current.scrollBy({ left: dir * 340, behavior: 'smooth' });
-  };
-
-  const openNextInLightbox = useCallback(
-    (delta: number) => {
-      if (!activePhoto || filteredPhotos.length === 0) return;
-      const idx = filteredPhotos.findIndex((p) => p.id === activePhoto.id);
-      const baseIdx = idx === -1 ? 0 : idx;
-      const nextIdx = (baseIdx + delta + filteredPhotos.length) % filteredPhotos.length;
-      setActivePhoto(filteredPhotos[nextIdx]);
-    },
-    [activePhoto, filteredPhotos]
-  );
-
-  useEffect(() => {
-    if (!activePhoto) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActivePhoto(null);
-      if (e.key === 'ArrowRight') openNextInLightbox(1);
-      if (e.key === 'ArrowLeft') openNextInLightbox(-1);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [activePhoto, openNextInLightbox]);
-
-  const sendPhotoHeart = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    try {
-      confetti({
-        particleCount: 28,
-        spread: 65,
-        origin: {
-          x: (rect.left + rect.width / 2) / window.innerWidth,
-          y: (rect.top + rect.height / 2) / window.innerHeight,
-        },
-        colors: ['#fb7185', '#f43f5e', '#fbbf24', '#fef08a'],
-      });
-    } catch {
-      // Ignore
-    }
-  };
-
   return (
     <section
       id="galeria"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#f6ebd8_0%,#f1dfc4_50%,#ebd4b3_100%)] px-4 py-20 sm:px-6 sm:py-24 text-stone-900"
+      className="bg-polka-cielo relative overflow-hidden px-4 py-20 sm:px-6 sm:py-24 text-[#4E2F18]"
     >
-      <CoffeeFieldCanvas theme="terracotta" density={26} />
+      <FluffyClouds />
 
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-20 mx-auto max-w-6xl">
         <div className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-amber-800/25 bg-amber-900/10 px-4 py-1 text-xs sm:text-sm font-semibold text-amber-900">
-            <Camera className="h-4 w-4 text-amber-700" />
-            <span>97 recuerdos reales de nuestra historia</span>
-          </span>
-          <h2
-            className="mt-4 font-display text-3xl sm:text-5xl font-extrabold text-stone-900"
-            style={{ letterSpacing: '-0.02em' }}
-          >
-            Álbum vivo de momentos contigo
+          <div className="mb-3 flex items-center justify-center gap-3">
+            <KawaiiAnimatedSticker kind="playaAtacames" className="h-12 w-12" />
+            <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#5C3415] bg-[#FFF5CC] px-4 py-1 text-xs sm:text-sm font-display font-bold text-[#43240D] shadow-[0_3px_0_#5C3415]">
+              <Camera className="h-4 w-4 text-[#D97706]" />
+              <span>97 fotos reales de nuestra historia</span>
+            </span>
+            <KawaiiAnimatedSticker kind="birrete" className="h-12 w-12" />
+          </div>
+
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#43240D]">
+            Álbum de recuerdos contigo 📸
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base sm:text-lg text-stone-700">
-            Desde tus paseos por el campo y tus 50 años en casa hasta nuestras vacaciones en Atacames y las graduaciones de tus hijos. Toca cualquier fotografía para leer su historia.
+          <p className="mx-auto mt-3 max-w-2xl text-base sm:text-lg font-semibold text-[#5C3A21]">
+            Toca cualquier fotografía para verla grande y leer lo que significa para mí. Aquí guardamos desde tu juventud hasta mi graduación y nuestro viaje a Atacames.
           </p>
         </div>
 
-        {/* Carrusel horizontal destacado */}
-        <div className="mt-10">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="inline-flex items-center gap-2 font-display text-lg sm:text-xl font-bold text-stone-800">
-              <Sparkles className="h-4 w-4 text-amber-600" />
-              <span>Postales favoritas de la familia</span>
+        {/* Visor Interactivo de Postales Favoritas */}
+        <div className="campo-card mt-10 rounded-[2rem] bg-[#FFFDF5] p-5 sm:p-7">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <h3 className="inline-flex items-center gap-2 font-display text-xl sm:text-2xl font-bold text-[#43240D]">
+              <Sparkles className="h-5 w-5 text-[#D97706]" />
+              <span>Postales favoritas · Recuerdo #{spotlightIndex + 1} de {featuredPhotos.length}</span>
             </h3>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollCarousel(-1)}
-                aria-label="Desplazar carrusel a la izquierda"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-400/50 bg-white/75 text-stone-800 shadow-sm transition hover:bg-white active:scale-95"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollCarousel(1)}
-                aria-label="Desplazar carrusel a la derecha"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-400/50 bg-white/75 text-stone-800 shadow-sm transition hover:bg-white active:scale-95"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => openLightbox(toLightboxItems(featuredPhotos), spotlightIndex)}
+              className="campo-btn inline-flex items-center gap-1.5 rounded-full bg-[#FFE07D] px-3.5 py-1.5 text-xs sm:text-sm font-display font-bold text-[#43240D]"
+            >
+              <Expand className="h-3.5 w-3.5" />
+              <span>Ampliar</span>
+            </button>
           </div>
 
-          <div
-            ref={carouselRef}
-            className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
-          >
-            {featuredPhotos.slice(0, 12).map((photo) => (
+          <div className="grid items-center gap-6 md:grid-cols-12">
+            <div className="md:col-span-6">
               <button
-                key={`featured-${photo.id}`}
                 type="button"
-                onClick={() => setActivePhoto(photo)}
-                className="group relative w-64 sm:w-72 shrink-0 snap-start overflow-hidden rounded-3xl border border-amber-900/15 bg-white text-left shadow-md transition hover:-translate-y-1 hover:shadow-xl"
+                onClick={() => openLightbox(toLightboxItems(featuredPhotos), spotlightIndex)}
+                className="polaroid-card group relative block w-full overflow-hidden rounded-3xl p-2.5 text-left"
               >
-                <div className="h-48 w-full overflow-hidden bg-stone-200">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-[#5C3415] bg-[#FFF5CC]">
                   <img
-                    src={assetUrl(photo.thumb)}
-                    alt={photo.title}
-                    loading="lazy"
+                    src={assetUrl(spotlightPhoto.full)}
+                    alt={spotlightPhoto.title}
                     className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-amber-700">
-                    {photo.dateLabel}
-                  </span>
-                  <h4 className="mt-1 font-display text-base font-bold text-stone-900 line-clamp-1">
-                    {photo.title}
-                  </h4>
-                  <p className="mt-1 text-xs text-stone-600 line-clamp-2">{photo.message}</p>
-                </div>
               </button>
-            ))}
+            </div>
+
+            <div className="md:col-span-6 flex flex-col justify-between">
+              <div className="rounded-3xl border-2 border-[#5C3415]/30 bg-[#FFF9DF] p-4 sm:p-5">
+                <span className="inline-block rounded-full border-2 border-[#5C3415] bg-[#FAD0D8] px-3 py-0.5 text-xs font-display font-bold text-[#43240D]">
+                  {spotlightPhoto.dateLabel}
+                </span>
+                <h4 className="mt-2 font-display text-2xl font-bold text-[#43240D]">
+                  {spotlightPhoto.title}
+                </h4>
+                <p className="mt-2 text-sm sm:text-base font-semibold leading-relaxed text-[#5C3A21]">
+                  {spotlightPhoto.message}
+                </p>
+              </div>
+
+              <div className="mt-4 grid grid-cols-5 gap-2">
+                {featuredPhotos.map((fp, idx) => {
+                  const active = idx === spotlightIndex;
+                  return (
+                    <button
+                      key={`spot-${fp.id}`}
+                      type="button"
+                      onClick={() => setSpotlightIndex(idx)}
+                      aria-label={`Ver recuerdo ${fp.title}`}
+                      className={`overflow-hidden rounded-xl border-2 transition ${
+                        active
+                          ? 'border-[#5C3415] ring-4 ring-[#FFE07D] scale-105'
+                          : 'border-[#5C3415]/40 opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={assetUrl(fp.thumb)}
+                        alt={fp.title}
+                        loading="lazy"
+                        className="aspect-square w-full object-cover object-top"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Filtros por capítulo */}
-        <div className="mt-10 rounded-3xl border border-amber-900/15 bg-white/60 p-4 sm:p-5 backdrop-blur-md">
+        {/* Filtros alegres por momento y persona */}
+        <div className="campo-card mt-10 rounded-3xl bg-[#FFFDF5] p-4 sm:p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-stone-600">
-              <Images className="h-3.5 w-3.5 text-amber-700" />
+            <span className="mr-1 inline-flex items-center gap-1 text-xs font-display font-bold uppercase tracking-wider text-[#8B572A]">
+              <Images className="h-4 w-4 text-[#D97706]" />
               Momentos:
             </span>
             {PHOTO_CATEGORIES.map((cat) => {
@@ -191,10 +184,8 @@ export const PhotoGallerySection: React.FC = () => {
                   key={cat.id}
                   type="button"
                   onClick={() => handleCategoryChange(cat.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition active:scale-95 ${
-                    active
-                      ? 'bg-stone-900 text-amber-200 shadow-md'
-                      : 'bg-white/80 text-stone-700 hover:bg-amber-100'
+                  className={`campo-btn rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-display font-bold ${
+                    active ? 'bg-[#FFE07D] text-[#43240D]' : 'bg-[#FFFDF5] text-[#5C3A21]'
                   }`}
                 >
                   {cat.label}
@@ -203,10 +194,10 @@ export const PhotoGallerySection: React.FC = () => {
             })}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-amber-900/10 pt-3">
-            <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-stone-600">
-              <Users className="h-3.5 w-3.5 text-emerald-700" />
-              En la foto:
+          <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t-2 border-dashed border-[#C08552]/40 pt-3.5">
+            <span className="mr-1 inline-flex items-center gap-1 text-xs font-display font-bold uppercase tracking-wider text-[#15803D]">
+              <Users className="h-4 w-4" />
+              Quiénes salen:
             </span>
             {PEOPLE_FILTERS.map((person) => {
               const active = selectedPerson === person;
@@ -215,10 +206,10 @@ export const PhotoGallerySection: React.FC = () => {
                   key={person}
                   type="button"
                   onClick={() => handlePersonChange(person)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition active:scale-95 ${
+                  className={`rounded-full border-2 px-3 py-1 text-xs font-display font-bold transition active:scale-95 ${
                     active
-                      ? 'bg-emerald-700 text-white shadow-sm'
-                      : 'bg-white/70 text-stone-700 hover:bg-emerald-100'
+                      ? 'border-[#5C3415] bg-[#86EFAC] text-[#14532D] shadow-[0_2px_0_#5C3415]'
+                      : 'border-[#5C3415]/30 bg-[#FFF9DF] text-[#5C3A21] hover:bg-[#EDF9F1]'
                   }`}
                 >
                   {person}
@@ -228,65 +219,73 @@ export const PhotoGallerySection: React.FC = () => {
           </div>
         </div>
 
-        {/* Cuadrícula principal */}
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {displayedPhotos.map((photo) => (
-            <motion.article
-              key={photo.id}
-              layout
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.3 }}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-amber-900/15 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-            >
-              <button
+        {/* Cuadrícula Polaroid (toda la tarjeta abre el Lightbox global) */}
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {displayedPhotos.map((photo, idx) => {
+            const tiltClass = idx % 3 === 0 ? '-rotate-1' : idx % 3 === 1 ? 'rotate-1' : 'rotate-0';
+            const tape = WASHI_COLORS[idx % WASHI_COLORS.length];
+            return (
+              <motion.button
+                key={photo.id}
                 type="button"
-                onClick={() => setActivePhoto(photo)}
-                className="relative aspect-[4/3] w-full overflow-hidden bg-stone-200 text-left focus:outline-none"
+                onClick={() => openLightbox(toLightboxItems(filteredPhotos), idx)}
+                whileHover={{ rotate: 0, y: -4 }}
+                whileTap={{ scale: 0.98 }}
+                className={`polaroid-card group relative flex flex-col rounded-3xl p-3.5 pb-5 text-left transition ${tiltClass}`}
               >
-                <img
-                  src={assetUrl(photo.thumb)}
-                  alt={photo.title}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                <span
+                  aria-hidden="true"
+                  className={`absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rounded-sm border border-[#5C3415]/25 ${tape}`}
                 />
-                <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-amber-200 backdrop-blur-sm">
-                  {photo.dateLabel}
-                </span>
-              </button>
 
-              <div className="flex flex-1 flex-col justify-between p-4">
-                <div>
-                  <h4 className="font-display text-lg font-bold text-stone-900">
-                    {photo.title}
-                  </h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-stone-600">
-                    {photo.message}
-                  </p>
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-[#5C3415] bg-[#FFF5CC]">
+                  <img
+                    src={assetUrl(photo.thumb)}
+                    alt={photo.title}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-2 left-2 rounded-full border-2 border-[#5C3415] bg-[#FFFDF5]/95 px-2.5 py-0.5 text-[11px] font-display font-bold text-[#43240D]">
+                    {photo.dateLabel}
+                  </span>
+                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border-2 border-[#5C3415] bg-[#FFE07D] px-2.5 py-0.5 text-[11px] font-bold text-[#43240D]">
+                    <Expand className="h-3 w-3" />
+                    Abrir
+                  </span>
                 </div>
 
-                <div className="mt-3 flex flex-wrap gap-1.5 pt-2">
-                  {photo.people.map((person) => (
-                    <span
-                      key={person}
-                      className="rounded-full bg-amber-100/80 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900"
-                    >
-                      {person}
-                    </span>
-                  ))}
+                <div className="mt-3.5 flex flex-1 flex-col justify-between">
+                  <div>
+                    <h4 className="font-hand text-2xl font-bold leading-snug text-[#43240D]">
+                      {photo.title}
+                    </h4>
+                    <p className="mt-1.5 text-sm font-semibold leading-relaxed text-[#5C3A21]">
+                      {photo.message}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-1.5 pt-2">
+                    {photo.people.map((person) => (
+                      <span
+                        key={person}
+                        className="rounded-full border border-[#5C3415]/30 bg-[#FFF5CC] px-2.5 py-0.5 text-[11px] font-bold text-[#5C3A21]"
+                      >
+                        {person}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.button>
+            );
+          })}
         </div>
 
         {filteredPhotos.length === 0 && (
-          <div className="mt-8 rounded-3xl border border-stone-300 bg-white/70 p-8 text-center">
-            <p className="font-display text-lg font-bold text-stone-800">
-              No encontramos fotos con esa combinación de filtros.
+          <div className="campo-card mt-8 rounded-3xl p-8 text-center">
+            <p className="font-display text-lg font-bold text-[#43240D]">
+              No hay fotos con esa combinación de filtros.
             </p>
             <button
               type="button"
@@ -294,9 +293,9 @@ export const PhotoGallerySection: React.FC = () => {
                 setSelectedCategory('todas');
                 setSelectedPerson('Todos');
               }}
-              className="mt-3 rounded-full bg-stone-900 px-5 py-2 text-sm font-semibold text-amber-200"
+              className="campo-btn mt-4 rounded-full bg-[#FFE07D] px-5 py-2 text-sm font-display font-bold text-[#43240D]"
             >
-              Mostrar las 97 fotos
+              Ver las 97 fotos completas
             </button>
           </div>
         )}
@@ -306,117 +305,13 @@ export const PhotoGallerySection: React.FC = () => {
             <button
               type="button"
               onClick={() => setVisibleCount((c) => c + 15)}
-              className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-7 py-3 text-sm font-bold text-amber-200 shadow-lg transition hover:bg-stone-800 active:scale-95"
+              className="campo-btn inline-flex items-center gap-2 rounded-full bg-[#FFE07D] px-7 py-3 text-sm sm:text-base font-display font-bold text-[#43240D]"
             >
-              <span>
-                Ver más recuerdos ({filteredPhotos.length - visibleCount} restantes)
-              </span>
+              <span>Ver más recuerdos ({filteredPhotos.length - visibleCount} restantes)</span>
             </button>
           </div>
         )}
       </div>
-
-      {/* Lightbox modal */}
-      <AnimatePresence>
-        {activePhoto && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActivePhoto(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-md"
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={activePhoto.title}
-              initial={{ scale: 0.92, opacity: 0, filter: 'blur(6px)' }}
-              animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              transition={{ type: 'spring', damping: 24, stiffness: 280 }}
-              onClick={(e) => e.stopPropagation()}
-              onTouchStart={(e) => {
-                touchStartX.current = e.changedTouches[0]?.clientX ?? null;
-              }}
-              onTouchEnd={(e) => {
-                if (touchStartX.current === null) return;
-                const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
-                if (dx > 50) openNextInLightbox(-1);
-                if (dx < -50) openNextInLightbox(1);
-                touchStartX.current = null;
-              }}
-              className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/20 bg-stone-950 text-amber-50 shadow-2xl md:flex-row"
-            >
-              <button
-                type="button"
-                onClick={() => setActivePhoto(null)}
-                aria-label="Cerrar fotografía"
-                className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-md transition hover:bg-black active:scale-95"
-              >
-                <X className="h-5 w-5" />
-              </button>
-
-              <div className="relative flex flex-1 items-center justify-center bg-black p-2 sm:p-4">
-                <img
-                  src={assetUrl(activePhoto.full)}
-                  alt={activePhoto.title}
-                  className="max-h-[55vh] md:max-h-[82vh] w-auto rounded-2xl object-contain"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => openNextInLightbox(-1)}
-                  aria-label="Foto anterior"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition hover:bg-black/85 active:scale-95"
-                >
-                  <ChevronLeft className="h-6 w-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openNextInLightbox(1)}
-                  aria-label="Foto siguiente"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition hover:bg-black/85 active:scale-95"
-                >
-                  <ChevronRight className="h-6 w-6" />
-                </button>
-              </div>
-
-              <div className="flex w-full flex-col justify-between p-5 sm:p-6 md:w-80 bg-stone-900/95">
-                <div>
-                  <span className="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-semibold text-amber-300">
-                    {activePhoto.dateLabel}
-                  </span>
-                  <h3 className="mt-3 font-display text-2xl font-bold text-white">
-                    {activePhoto.title}
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-amber-100/90">
-                    {activePhoto.message}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {activePhoto.people.map((person) => (
-                      <span
-                        key={person}
-                        className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-xs font-medium text-emerald-200"
-                      >
-                        {person}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={sendPhotoHeart}
-                  className="mt-6 inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-110 active:scale-95"
-                >
-                  <Heart className="h-4 w-4 fill-white" />
-                  <span>Enviar un abrazo a este recuerdo</span>
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };

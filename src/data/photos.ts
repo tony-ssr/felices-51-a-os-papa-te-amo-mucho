@@ -13,17 +13,17 @@ export const PHOTO_CATEGORIES: CategoryMeta[] = [
   { id: 'campo-y-naturaleza', label: 'Campo y Raíces' },
   { id: 'celebraciones-especiales', label: 'Celebraciones' },
   { id: 'familia-y-hogar', label: 'Familia y Hogar' },
-  { id: 'retratos-de-papa', label: 'Retratos de Papá' },
+  { id: 'retratos-de-papa', label: 'Retratos Tuyos' },
   { id: 'todas', label: 'Todas (97)' },
 ];
 
 export const PEOPLE_FILTERS = [
   'Todos',
-  'Papá Antony',
-  'Mamá Maricel',
+  'Tú, papá',
+  'Mi mamá Maricel',
   'Sara Sofía',
-  'Antony Jr.',
-  'Abuela Elba',
+  'Yo (Antony Jr.)',
+  'Mi abuela Elba',
   'Blue',
   'Rafa',
 ];
@@ -36,15 +36,15 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/01-papa-joven-chaqueta-cuero.webp",
     "width": 1002,
     "height": 1600,
-    "title": "Papá en su juventud",
+    "title": "Cuando eras joven con tu chaqueta de cuero",
     "dateLabel": "Años 90",
     "year": 1996,
     "category": "retratos-de-papa",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": true,
-    "message": "Tu mirada serena ya estaba ahí desde muchacho. Con esa chaqueta de cuero y las ganas de salir adelante, empezaste a construir el camino que hoy disfrutamos."
+    "message": "Miro esta foto tuya de muchacho y ya se te notaba la mirada firme y tranquila. Desde joven empezaste a labrar con tus propias manos el camino que hoy nos sostiene."
   },
   {
     "id": "photo-02",
@@ -53,17 +53,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/02-cumpleanos-13-sara-en-familia.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Los 13 años de Sara en casa",
+    "title": "Los 13 años de mi hermana Sara",
     "dateLabel": "31 de julio de 2022",
     "year": 2022,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía"
     ],
     "featured": false,
-    "message": "Abrazando a mamá detrás de la torta de chocolate de Sara. Siempre encuentras la forma de convertir cualquier noche en una fiesta bonita."
+    "message": "Aquí abrazas a mi mamá detrás de la torta de chocolate de Sara. Siempre encuentras la manera de volver alegre cualquier noche en nuestra casa."
   },
   {
     "id": "photo-03",
@@ -72,18 +72,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/03-reconocimiento-universidad-mariana-antony-jr.webp",
     "width": 871,
     "height": 1090,
-    "title": "Reconocimiento en la Universidad Mariana",
+    "title": "Mi reconocimiento en la Universidad Mariana",
     "dateLabel": "2025",
     "year": 2025,
     "category": "graduacion-y-logros",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Cada placa y cada diploma que recibo en la Universidad Mariana llevan tu esfuerzo detrás. Verte ahí en primera fila vale más que el mismo premio."
+    "message": "Cada placa y cada logro que alcanzo en la universidad llevan tu esfuerzo detrás. Tenerlos a mi mamá, a Sara y a ti ahí conmigo vale más que cualquier premio."
   },
   {
     "id": "photo-04",
@@ -92,18 +92,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/04-primera-comunion-sara-sofia.webp",
     "width": 720,
     "height": 726,
-    "title": "Primera Comunión de Sara Sofía",
+    "title": "Primera Comunión de mi hermana Sara",
     "dateLabel": "2018",
     "year": 2018,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Vestidos de fiesta para acompañar a mi hermana en su Primera Comunión. Un recuerdo lleno de fe y unión familiar."
+    "message": "Qué elegantes nos pusimos los cuatro para acompañar a mi hermana en su Primera Comunión. Un día hermoso de fe y unión en nuestra familia."
   },
   {
     "id": "photo-05",
@@ -112,16 +112,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/05-papa-y-mama-abrazados-banca.webp",
     "width": 720,
     "height": 732,
-    "title": "Papá y mamá en la banca",
+    "title": "Mi mamá y tú abrazados en la banca",
     "dateLabel": "2017",
     "year": 2017,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": true,
-    "message": "Verlos así de cerquita y tranquilos me enseña lo que significa cuidarse con respeto y cariño todos los días."
+    "message": "Verte abrazando así a mi mamá con tanta calma me ha enseñado lo que significa querer, respetar y cuidar de verdad a la pareja."
   },
   {
     "id": "photo-06",
@@ -130,19 +130,19 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/06-selfie-familiar-abuela-elba-arboles.webp",
     "width": 720,
     "height": 720,
-    "title": "Tarde bajo los árboles con la abuela Elba",
+    "title": "Tarde bajo los árboles con mi abuela Elba",
     "dateLabel": "2015",
     "year": 2015,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
-      "Abuela Elba"
+      "Yo (Antony Jr.)",
+      "Mi abuela Elba"
     ],
     "featured": false,
-    "message": "Éramos más chiquitos y ya nos gustaba salir al campo contigo y con la abuela Elba a respirar aire limpio."
+    "message": "Sara y yo estábamos bien pequeños aquí, pero ya nos encantaba salir al campo contigo y con mi abuela Elba a respirar aire limpio."
   },
   {
     "id": "photo-07",
@@ -151,16 +151,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/07-papa-y-antony-jr-nino-descansando.webp",
     "width": 960,
     "height": 720,
-    "title": "Descansando cabeza con cabeza",
+    "title": "Nosotros dos descansando cabeza con cabeza",
     "dateLabel": "2014",
     "year": 2014,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "De niño me encantaba recostarme contigo y reírme a tu lado. Qué dicha crecer sabiendo que mi papá también era mi amigo."
+    "message": "De niño me encantaba recostarme contigo y reírme a tu lado. Qué orgullo haber crecido sabiendo que mi papá también era mi mejor amigo."
   },
   {
     "id": "photo-08",
@@ -169,18 +169,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/08-selfie-hogar-papa-abuela-elba.webp",
     "width": 720,
     "height": 564,
-    "title": "Calor de hogar con la abuela Elba",
+    "title": "En casa con mi abuela Elba",
     "dateLabel": "2016",
     "year": 2016,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
-      "Antony Jr.",
-      "Abuela Elba"
+      "Tú, papá",
+      "Mi mamá Maricel",
+      "Yo (Antony Jr.)",
+      "Mi abuela Elba"
     ],
     "featured": false,
-    "message": "El respeto y la ternura con la que siempre cuidas a la abuela Elba me enseñaron el verdadero valor de la familia."
+    "message": "La ternura y el respeto con los que siempre cuidas a mi abuela Elba me enseñaron el verdadero valor de nuestras raíces."
   },
   {
     "id": "photo-09",
@@ -194,13 +194,13 @@ export const PHOTOS: PhotoItem[] = [
     "year": 2015,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Abrazándonos a mamá, a Sara y a mí como si quisiéramos parar el reloj. Qué bonito recordar esas mesas de hace años."
+    "message": "Aquí nos rodeas a mi mamá, a Sara y a mí como si nos protegieras del mundo entero. Me da mucha nostalgia ver esta mesa de hace años."
   },
   {
     "id": "photo-10",
@@ -209,17 +209,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/10-cena-fiesta-papa-mama-sara.webp",
     "width": 960,
     "height": 1280,
-    "title": "Cena de fiesta en familia",
+    "title": "Cena de fiesta con mi mamá y Sara",
     "dateLabel": "19 de mayo de 2019",
     "year": 2019,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía"
     ],
     "featured": false,
-    "message": "Una cena elegante bajo globos blancos y rosados. Contigo hasta los momentos sencillos alrededor del plato se sienten especiales."
+    "message": "Una cena bonita entre globos blancos y rosados. Contigo hasta los momentos sencillos alrededor de la mesa se quedan grabados."
   },
   {
     "id": "photo-11",
@@ -228,17 +228,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/11-papa-en-el-pasto-con-perros.webp",
     "width": 1600,
     "height": 900,
-    "title": "Entre el pasto con los perros",
+    "title": "En el pasto consintiendo a nuestros perros",
     "dateLabel": "11 de octubre de 2023",
     "year": 2023,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
+      "Tú, papá",
       "Rafa",
       "Luna"
     ],
     "featured": true,
-    "message": "Sentado en el pasto bajo el sol consintiendo a nuestros perros. Los animales siempre saben reconocer a la gente de buen corazón."
+    "message": "Sentado en el pasto bajo el sol acariciando a nuestros peluditos. Los animales siempre reconocen de una quién tiene buen corazón."
   },
   {
     "id": "photo-12",
@@ -247,18 +247,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/12-familia-extendida-altar-iglesia-navidad.webp",
     "width": 1280,
     "height": 960,
-    "title": "Navidad en el altar con toda la familia",
+    "title": "Navidad en el altar con tíos y abuelos",
     "dateLabel": "Diciembre de 2012",
     "year": 2012,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
       "Familiares"
     ],
     "featured": false,
-    "message": "Sara apenas empezaba a caminar y ya estábamos reunidos con tíos y mayores dando gracias frente al altar navideño."
+    "message": "Sara estaba chiquitita en brazos de mi mamá y ya estábamos reunidos con tíos y mayores dando gracias frente al altar navideño."
   },
   {
     "id": "photo-13",
@@ -267,17 +267,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/13-desayuno-en-mesa-papa-hijos.webp",
     "width": 966,
     "height": 1288,
-    "title": "Desayuno con café en la mesa de madera",
+    "title": "Desayunando contigo y Sara en el campo",
     "dateLabel": "2020",
     "year": 2020,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
+      "Tú, papá",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Pocillos calientes, mesa sencilla de cocina campesina y nosotros tres sonriendo temprano. Ese tinto contigo no lo cambio por nada."
+    "message": "Pocillos calientes de tinto, mesa sencilla de madera y nosotros tres sonriendo temprano. Ese desayuno contigo no lo cambio por nada."
   },
   {
     "id": "photo-14",
@@ -286,18 +286,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/14-noche-luces-navidad-familia-corredor.webp",
     "width": 966,
     "height": 1288,
-    "title": "Noche de luces en el corredor",
+    "title": "Noche de luces navideñas en el corredor",
     "dateLabel": "Diciembre de 2022",
     "year": 2022,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Bajo las guirnaldas de luces cálidas y la guadua del corredor, cerrando el año juntos como debe ser."
+    "message": "Debajo de las guirnaldas de luces cálidas y la guadua del corredor, cerrando el año los cuatro juntos como tiene que ser."
   },
   {
     "id": "photo-15",
@@ -306,18 +306,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/15-familia-alrededor-torta-infancia-alt.webp",
     "width": 728,
     "height": 1296,
-    "title": "Otra sonrisa de aquella tarde",
+    "title": "Otro disparo alegre de esa tarde",
     "dateLabel": "2015",
     "year": 2015,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "De esos disparos rápidos donde nadie posa perfecto pero la alegría de estar los cuatro juntos se nota en cada cara."
+    "message": "Esas fotos rápidas donde nadie posa perfecto pero la alegría de estar los cuatro juntos se nos nota en toda la cara."
   },
   {
     "id": "photo-16",
@@ -326,19 +326,19 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/16-paseo-finca-familia-abuela-elba.webp",
     "width": 1599,
     "height": 1200,
-    "title": "Caminata por el sendero de la finca",
+    "title": "Caminando por la finca con mi abuela Elba",
     "dateLabel": "5 de enero de 2025",
     "year": 2025,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
-      "Abuela Elba"
+      "Yo (Antony Jr.)",
+      "Mi abuela Elba"
     ],
     "featured": true,
-    "message": "Botas pantaneras, árboles altos y la abuela Elba caminando con nosotros. En el campo es donde más brilla tu sonrisa."
+    "message": "Botas pantaneras, árboles altos y mi abuela Elba caminando con nosotros. En el campo es donde más te brilla la sonrisa, papá."
   },
   {
     "id": "photo-17",
@@ -352,13 +352,13 @@ export const PHOTOS: PhotoItem[] = [
     "year": 2025,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
       "Familiares"
     ],
     "featured": false,
-    "message": "Disfrutando el Carnaval de Negros y Blancos en familia, con poncho y alegría del sur de Nariño."
+    "message": "Gozándonos el Carnaval de Negros y Blancos con tíos y familia, con poncho y alegría pura de nuestra tierra."
   },
   {
     "id": "photo-18",
@@ -367,16 +367,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/18-papa-y-mama-carnaval-carroza-2025.webp",
     "width": 1599,
     "height": 1200,
-    "title": "Papá y mamá frente a la carroza",
+    "title": "Mi mamá y tú frente a la carroza",
     "dateLabel": "6 de enero de 2025",
     "year": 2025,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": true,
-    "message": "Con la carroza del jaguar atrás y la espuma del carnaval en la cara de mamá. Qué buena pareja hacen ustedes dos."
+    "message": "Con la carroza del jaguar atrás y la espuma del carnaval en la cara de mi mamá. Me encanta verlos disfrutar así juntos."
   },
   {
     "id": "photo-19",
@@ -385,16 +385,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/19-selfie-papa-y-antony-jr-camionetas.webp",
     "width": 1599,
     "height": 1200,
-    "title": "Caminando juntos bajo el sol",
+    "title": "Caminando los dos bajo el sol",
     "dateLabel": "23 de enero de 2025",
     "year": 2025,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Otra foto nuestra al aire libre. Siempre que salimos juntos me siento respaldado por el mejor amigo que la vida me dio."
+    "message": "Otra foto de nosotros dos al aire libre. Cada vez que salgo contigo me siento respaldado por el mejor amigo que Dios me puso en la vida."
   },
   {
     "id": "photo-20",
@@ -403,18 +403,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/20-quinceanos-sara-brindis-familia.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Brindis en los quince años de Sara",
+    "title": "Brindando en los 15 años de mi hermana",
     "dateLabel": "Agosto de 2024",
     "year": 2024,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Qué elegancia la de esa noche alzando la copa por los quince años de Sara. Te luciste de traje acompañando a tu princesa."
+    "message": "Qué elegancia la de esa noche alzando la copa por los quince años de Sara. Te luciste de traje y corbata rosada acompañando a tu niña."
   },
   {
     "id": "photo-21",
@@ -423,19 +423,19 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/21-quinceanos-sara-retrato-con-abuela-elba.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Quince años con la abuela Elba",
+    "title": "Los 15 años de Sara con mi abuela Elba",
     "dateLabel": "Agosto de 2024",
     "year": 2024,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
-      "Abuela Elba"
+      "Yo (Antony Jr.)",
+      "Mi abuela Elba"
     ],
     "featured": false,
-    "message": "La torta rosada, el arco de flores y la abuela Elba junto a todos nosotros celebrando la alegría de ver crecer a Sara."
+    "message": "Con el arco de rosas, la torta de tres pisos y mi abuela Elba a nuestro lado celebrando una noche que jamás olvidaremos."
   },
   {
     "id": "photo-22",
@@ -444,16 +444,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/22-papa-y-mama-abrazados-roca-campo.webp",
     "width": 722,
     "height": 1600,
-    "title": "Abrazados en la montaña verde",
+    "title": "Abrazando a mi mamá entre la montaña",
     "dateLabel": "17 de octubre de 2026",
     "year": 2026,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": true,
-    "message": "En medio del verde de nuestras lomas, abrazando a mamá sobre esa roca cubierta de musgo. Dos almas que pertenecen a la tierra."
+    "message": "Rodeados del verde de nuestras lomas, abrazando a mi mamá sobre esa roca llena de musgo. Ustedes dos son mi mejor ejemplo de hogar."
   },
   {
     "id": "photo-23",
@@ -462,16 +462,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/23-papa-descansando-con-gato-blue.webp",
     "width": 900,
     "height": 1600,
-    "title": "Siesta con Blue en el pecho",
+    "title": "Siesta tranquila con nuestro Blue",
     "dateLabel": "17 de noviembre de 2026",
     "year": 2026,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
+      "Tú, papá",
       "Blue"
     ],
     "featured": true,
-    "message": "El viejo Blue dormido plácidamente sobre ti como si fuera su cama favorita. Hasta los gatos sienten la paz que transmites."
+    "message": "Mira a nuestro viejo Blue dormido tan a gusto encima de tu pecho. Hasta los gatos sienten la paz tan bonita que transmites."
   },
   {
     "id": "photo-24",
@@ -480,16 +480,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/24-papa-y-gato-blue-siesta-horizontal.webp",
     "width": 1600,
     "height": 900,
-    "title": "Blue acurrucado bajo tu mentón",
+    "title": "Blue estirado dormido contigo",
     "dateLabel": "17 de noviembre de 2026",
     "year": 2026,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
+      "Tú, papá",
       "Blue"
     ],
     "featured": false,
-    "message": "Blue estirado de largo a largo descansando contigo. Seguro de ahí sacó Aurora lo cariñosa y amarilla."
+    "message": "Blue bien acurrucado debajo de tu mentón echando siesta. Seguro de él sacó mi gatita Aurora lo amarilla y consentida."
   },
   {
     "id": "photo-25",
@@ -498,16 +498,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/25-abrazo-papa-y-abuela-en-el-campo-2019.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Abrazo con la abuela en Año Nuevo",
+    "title": "Tu abrazo a mi abuela en Año Nuevo",
     "dateLabel": "1 de enero de 2019",
     "year": 2019,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Abuela Elba"
+      "Tú, papá",
+      "Mi abuela Elba"
     ],
     "featured": false,
-    "message": "Empezando el 2019 con un abrazo sincero bajo el sol del patio rural. La nobleza de hijo que tienes con la abuela es un ejemplo gigante."
+    "message": "Arrancando el 2019 con un abrazo lleno de cariño en el patio del campo. Esa nobleza de hijo que tienes con mi abuela me inspira mucho."
   },
   {
     "id": "photo-26",
@@ -516,15 +516,15 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/26-papa-en-moto-honda-camino-rural-2019.webp",
     "width": 1600,
     "height": 1200,
-    "title": "En tu Honda por la trocha del campo",
+    "title": "En tu moto Honda por las trochas del campo",
     "dateLabel": "1 de enero de 2019",
     "year": 2019,
     "category": "retratos-de-papa",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": true,
-    "message": "Entre maizales y lomas verdes sobre tu moto Honda. Esta foto resume tu espíritu libre, trabajador y firme ante cualquier cuesta."
+    "message": "Entre los maizales y las lomas verdes sobre tu moto Honda. Esta foto tuya muestra lo trabajador, libre y echado para adelante que eres."
   },
   {
     "id": "photo-27",
@@ -533,16 +533,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/27-papa-y-mama-jardin-con-lirios-2019.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Entre lirios blancos y neblina",
+    "title": "Entre lirios blancos y neblina andina",
     "dateLabel": "2 de junio de 2019",
     "year": 2019,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": false,
-    "message": "Con la neblina andina bajando detrás y los lirios blancos florecidos en el jardín. Qué estampa tan bonita de nuestro campo."
+    "message": "Con la neblina bajando por la montaña y los lirios blancos florecidos a tu lado junto a mi mamá. Qué estampa tan bonita de nuestra tierra."
   },
   {
     "id": "photo-28",
@@ -551,17 +551,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/28-papa-mama-y-sara-en-el-rio-2019.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Chapuzón en el río",
+    "title": "Tarde de río con mi mamá y Sara",
     "dateLabel": "27 de junio de 2019",
     "year": 2019,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía"
     ],
     "featured": false,
-    "message": "Tarde de río entre cerros rocosos con Sara pequeña alzando los brazos en el agua y mamá sonriendo atrás."
+    "message": "Paseo de río entre los cerros rocosos con Sara pequeña alzando los brazos en el agua y mi mamá sonriendo atrás."
   },
   {
     "id": "photo-29",
@@ -570,18 +570,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/29-familia-selfie-orilla-del-rio-2019.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Orilla pedregosa del río en familia",
+    "title": "En la orilla del río todos mojados",
     "dateLabel": "27 de junio de 2019",
     "year": 2019,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Sol fuerte, peñascos detrás y todos mojados después de nadar. Esos paseos al río son oro puro en mi memoria."
+    "message": "Sol picante, peñascos detrás y nosotros recién salidos del agua. Esos paseos al río contigo son oro puro en mi memoria."
   },
   {
     "id": "photo-30",
@@ -590,16 +590,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/30-papa-y-antony-jr-mirador-montanas-2019.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Padre e hijo frente a las montañas",
+    "title": "Nosotros dos frente a las montañas",
     "dateLabel": "1 de septiembre de 2019",
     "year": 2019,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Con el valle y el pueblito abajo en el horizonte. Siempre me has enseñado a mirar alto sin olvidar de dónde venimos."
+    "message": "Con el valle verde y el pueblo abajo en el horizonte. Siempre me enseñaste a mirar lejos sin olvidar jamás de dónde vengo."
   },
   {
     "id": "photo-31",
@@ -608,16 +608,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/31-papa-y-sara-graduacion-escolar-2019.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Primer grado escolar de Sara",
+    "title": "El primer grado de mi hermana Sara",
     "dateLabel": "29 de noviembre de 2019",
     "year": 2019,
     "category": "graduacion-y-logros",
     "people": [
-      "Papá Antony",
+      "Tú, papá",
       "Sara Sofía"
     ],
     "featured": false,
-    "message": "Tu porte de traje negro abrazando a Sara con su toga azul. Desde pequeños nos hiciste sentir que estudiar valía cada esfuerzo."
+    "message": "Qué porte el tuyo de traje negro abrazando a Sara con su toga azul. Desde pequeños nos hiciste sentir que estudiar valía cada madrugón."
   },
   {
     "id": "photo-32",
@@ -626,15 +626,15 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/32-papa-en-cascada-del-bosque-2020.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Junto a la cascada del bosque",
+    "title": "En medio de la cascada del bosque",
     "dateLabel": "8 de enero de 2020",
     "year": 2020,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": false,
-    "message": "Botas con tierra, bastón de madera y el agua cayendo por la piedra negra. Naciste para caminar montes y respetar la naturaleza."
+    "message": "Con tus botas embarradas, bastón de madera y el agua cayendo por la piedra negra. Tú naciste para caminar montes y querer la naturaleza."
   },
   {
     "id": "photo-33",
@@ -643,15 +643,15 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/33-papa-asando-carne-dia-madre-2020.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Prendiendo el carbón para la familia",
+    "title": "Asando la carne en el Día de la Madre",
     "dateLabel": "10 de mayo de 2020",
     "year": 2020,
     "category": "retratos-de-papa",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": false,
-    "message": "En pleno Día de la Madre atendiendo la parrilla con cariño para que a nadie en la casa le falte un buen bocado."
+    "message": "Pendiente de la parrilla en el corredor para consentir a mi mamá y a nosotros con un buen asado. Siempre pendiente de que nada nos falte."
   },
   {
     "id": "photo-34",
@@ -660,18 +660,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/34-selfie-familiar-dia-de-la-madre-2020.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Selfie del Día de la Madre 2020",
+    "title": "Selfie en casa el Día de la Madre",
     "dateLabel": "10 de mayo de 2020",
     "year": 2020,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Reunidos en el corredor de la casa mientras se cocinaba el asado. Días de encierro en 2020 que juntos supimos sobrellevar."
+    "message": "Reunidos los cuatro en el corredor mientras hacías el asado. Incluso en los días de encierro de 2020 contigo nunca nos faltó alegría."
   },
   {
     "id": "photo-35",
@@ -680,15 +680,15 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/35-papa-en-el-asador-junio-2020.webp",
     "width": 1200,
     "height": 1600,
-    "title": "El maestro del asador",
+    "title": "Nuestro maestro de la parrilla",
     "dateLabel": "22 de junio de 2020",
     "year": 2020,
     "category": "retratos-de-papa",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": false,
-    "message": "Un día después del Día del Padre y tú mismo consintiéndonos con el asado. Así de generoso eres siempre, papá."
+    "message": "Al día siguiente del Día del Padre y tú mismo consintiéndonos al pie del carbón. Así de generoso has sido toda tu vida, papá."
   },
   {
     "id": "photo-36",
@@ -697,18 +697,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/36-reunion-familiar-cerveza-y-rafa-oscura-2020.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Charla al atardecer con Rafa",
+    "title": "Charla al atardecer con los tíos y Rafa",
     "dateLabel": "28 de julio de 2020",
     "year": 2020,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Rafa",
       "Familiares"
     ],
     "featured": false,
-    "message": "Al caer la tarde junto al muro de piedra y la parrilla, compartiendo con tíos mientras Rafa se acercaba buscando cariño."
+    "message": "Al caer la tarde junto al muro de piedra y el asador, conversando tranquilo con nuestros tíos mientras Rafa se acercaba a saludar."
   },
   {
     "id": "photo-37",
@@ -717,18 +717,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/37-reunion-familiar-cerveza-y-rafa-2020.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Rafa saludando en la reunión",
+    "title": "Rafa moviendo la cola entre ustedes",
     "dateLabel": "28 de julio de 2020",
     "year": 2020,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Rafa",
       "Familiares"
     ],
     "featured": false,
-    "message": "Risas tranquilas en sillas del patio y Rafa moviendo la cola feliz entre ustedes."
+    "message": "Risas en el patio con tíos y nuestro perro Rafa siempre pegado a ti y a mi mamá."
   },
   {
     "id": "photo-38",
@@ -737,19 +737,19 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/38-cumpleanos-11-sara-familia-y-rafa-2020.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Cumpleaños 11 de Sara con Rafa en brazos",
+    "title": "Los 11 años de Sara con Rafa en brazos",
     "dateLabel": "28 de julio de 2020",
     "year": 2020,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
+      "Yo (Antony Jr.)",
       "Rafa"
     ],
     "featured": true,
-    "message": "Los cuatro en el salón festejando a Sara mientras yo cargaba a Rafa como bebé. En esta casa hasta los animales salen en la foto de familia."
+    "message": "Los cuatro celebrando a Sara en la sala mientras yo cargaba a nuestro perro Rafa como un bebé. En nuestra casa hasta los animales salen en la foto."
   },
   {
     "id": "photo-39",
@@ -758,19 +758,19 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/39-selfie-papa-cumpleanos-sara-y-rafa-en-silla-2020.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Rafa sentado en su propia silla",
+    "title": "Cuando Rafa se sentó en su propia silla",
     "dateLabel": "28 de julio de 2020",
     "year": 2020,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
+      "Yo (Antony Jr.)",
       "Rafa"
     ],
     "featured": false,
-    "message": "Uno de los momentos más graciosos: Rafa muy formal sentado en silla propia en medio de nosotros mientras tú tomabas la foto."
+    "message": "De las fotos más chistosas que tomaste: nuestro Rafa sentado bien formal en su silla en medio de mi mamá y yo."
   },
   {
     "id": "photo-40",
@@ -779,18 +779,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/40-cena-familiar-cumpleanos-sara-2020.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Mesa servida en el cumpleaños de Sara",
+    "title": "Cena compartida en el cumpleaños de Sara",
     "dateLabel": "28 de julio de 2020",
     "year": 2020,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
+      "Tú, papá",
       "Sara Sofía",
-      "Antony Jr.",
+      "Yo (Antony Jr.)",
       "Familiares"
     ],
     "featured": false,
-    "message": "Patacones, carne, gaseosa y buenas conversaciones alrededor de la mesa. Nunca faltó comida caliente gracias a tu trabajo."
+    "message": "Patacones, carne, gaseosa y buenas charlas en la mesa. Nunca nos faltó un plato caliente gracias a todo lo que trabajas."
   },
   {
     "id": "photo-41",
@@ -799,16 +799,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/41-antony-jr-y-papa-en-la-capilla-2020.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Juntos en la capilla",
+    "title": "Tú y yo en la capilla",
     "dateLabel": "2 de agosto de 2020",
     "year": 2020,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "En tiempos difíciles de tapabocas, buscando paz y agradeciendo por la salud de los nuestros."
+    "message": "En época de tapabocas, entrando juntos a agradecer por la salud y el bienestar de nuestra casa."
   },
   {
     "id": "photo-42",
@@ -817,18 +817,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/42-cumpleanos-familiar-globo-azul-2021.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Festejando en familia",
+    "title": "Festejando con los más pequeños de la familia",
     "dateLabel": "3 de abril de 2021",
     "year": 2021,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
       "Familiares"
     ],
     "featured": false,
-    "message": "Siempre dispuestos a celebrar la vida de los más pequeños de la familia con torta de fresas y buena compañía."
+    "message": "Siempre listo para acompañar y alegrar los cumpleaños de los primos y sobrinos en familia."
   },
   {
     "id": "photo-43",
@@ -837,18 +837,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/43-familia-trajes-tipicos-en-el-espejo-2021.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Con sombreros y trajes típicos",
+    "title": "Con sombreros y trajes típicos frente al espejo",
     "dateLabel": "11 de septiembre de 2021",
     "year": 2021,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Qué estampa tan alegre con camisa naranja, sombreros y trenzas frente al espejo. Orgullosos de nuestras raíces del sur."
+    "message": "Qué alegría ver a los cuatro con camisas coloridas, trenzas y sombreros en el espejo. Orgullosos de nuestras costumbres del sur."
   },
   {
     "id": "photo-44",
@@ -857,18 +857,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/44-piramide-humana-familiar-divertida-2021.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Nuestra pirámide familiar",
+    "title": "Nuestra pirámide humana en la sala",
     "dateLabel": "11 de septiembre de 2021",
     "year": 2021,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Tú y yo sosteniendo la base mientras mamá y Sara se subían encima entre carcajadas. Así eres en la vida real: el soporte firme de todos."
+    "message": "Tú y yo haciendo la base abajo mientras mi mamá y Sara se montaban encima entre carcajadas. Así eres tú: el soporte firme de toda nuestra casa."
   },
   {
     "id": "photo-45",
@@ -882,13 +882,13 @@ export const PHOTOS: PhotoItem[] = [
     "year": 2021,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Los cuatro metidos en la cocina preparando la cena en equipo. Tú y yo en la estufa como buenos cómplices."
+    "message": "Los cuatro metidos en la cocina preparando la comida en equipo. Tú y yo pegados a la estufa como buenos cómplices."
   },
   {
     "id": "photo-46",
@@ -897,18 +897,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/46-selfie-familiar-noche-en-la-sala-2021.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Descanso nocturno en la sala",
+    "title": "Noche tranquila en el sofá de casa",
     "dateLabel": "12 de septiembre de 2021",
     "year": 2021,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Fin de semana tranquilo en el sofá de casa. No hace falta ningún lujo cuando estamos los cuatro juntos."
+    "message": "Descansando juntos en la sala después de un fin de semana en familia. Cuando estamos los cuatro no hace falta nada más."
   },
   {
     "id": "photo-47",
@@ -917,18 +917,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/47-cumpleanos-nocturno-jardin-familia.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Noche de cumpleaños bajo los árboles",
+    "title": "Cumpleaños en el jardín bajo las luces",
     "dateLabel": "27 de julio de 2025",
     "year": 2025,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Luces cálidas entre las ramas, banderines y pastel en el jardín celebrando otro año de vida de Sara."
+    "message": "Luces cálidas colgadas entre los árboles y torta en el jardín para celebrar otra vuelta al sol de mi hermana Sara."
   },
   {
     "id": "photo-48",
@@ -937,17 +937,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/48-selfie-atardecer-valle-papa-mama-hijo.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Atardecer dorado frente al valle",
+    "title": "Atardecer dorado contigo y mi mamá",
     "dateLabel": "13 de agosto de 2025",
     "year": 2025,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
-      "Antony Jr."
+      "Tú, papá",
+      "Mi mamá Maricel",
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Con las nubes encendidas del atardecer y el valle verde extendiéndose atrás. Tarde tranquila junto a mamá y a ti."
+    "message": "El valle verde detrás, el cielo pintado de tarde y nosotros tres juntos en calma. De las tardes más bonitas del 2025."
   },
   {
     "id": "photo-49",
@@ -956,19 +956,19 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/49-visita-familiar-cocina-abuela-elba.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Tres generaciones en la cocina de la abuela",
+    "title": "En la cocina de mi abuela Elba",
     "dateLabel": "20 de septiembre de 2025",
     "year": 2025,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
-      "Abuela Elba"
+      "Yo (Antony Jr.)",
+      "Mi abuela Elba"
     ],
     "featured": true,
-    "message": "Paredes de barro, ollas colgadas y la sonrisa dulce de la abuela Elba abrazada con nosotros. Aquí empezó nuestra historia."
+    "message": "Paredes de barro, ollas colgadas y la sonrisa dulce de mi abuela Elba abrazada con nosotros. Aquí están nuestras raíces."
   },
   {
     "id": "photo-50",
@@ -977,17 +977,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/50-graduacion-sara-alfombra-roja-padres.webp",
     "width": 750,
     "height": 938,
-    "title": "Grado de bachiller de Sara Sofía",
+    "title": "El grado de bachiller de mi hermana Sara",
     "dateLabel": "29 de noviembre de 2025",
     "year": 2025,
     "category": "graduacion-y-logros",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía"
     ],
     "featured": true,
-    "message": "De traje oscuro y corbata llevando del brazo a Sara sobre la alfombra roja de su grado. Qué orgullo brillaba en tus ojos."
+    "message": "Qué orgullo verte de traje oscuro caminando por la alfombra roja con Sara tomada de tu brazo y el de mi mamá."
   },
   {
     "id": "photo-51",
@@ -996,18 +996,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/51-celebracion-torta-grado-sara-2025.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Torta del grado de Sofía",
+    "title": "Celebrando en casa el grado de Sara",
     "dateLabel": "29 de noviembre de 2025",
     "year": 2025,
     "category": "graduacion-y-logros",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Celebrando en el comedor con torta de fresas y birrete la meta cumplida de mi hermana."
+    "message": "Con la torta de fresas y el birrete de Sara en la mesa, abrazados y felices por verla cumplir su meta."
   },
   {
     "id": "photo-52",
@@ -1016,18 +1016,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/52-dia-velitas-familia-luces-navidad-1.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Encendiendo las velitas de diciembre",
+    "title": "Prendiendo las velitas de diciembre",
     "dateLabel": "7 de diciembre de 2025",
     "year": 2025,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Primer intento de la selfie con velas prendidas en el corredor navideño, iluminando el arranque de diciembre."
+    "message": "Primer intento de nuestra selfie con las velitas encendidas en el corredor lleno de luces navideñas."
   },
   {
     "id": "photo-53",
@@ -1036,18 +1036,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/53-dia-velitas-familia-luces-navidad-2.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Noche de Velitas en familia",
+    "title": "Noche de Velitas todos juntos",
     "dateLabel": "7 de diciembre de 2025",
     "year": 2025,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Velas encendidas por la salud de todos y luces de colores sobre nuestras cabezas días antes de tu cumpleaños 50."
+    "message": "Pidiendo por tu salud y la de toda la familia días antes de celebrar tu cumpleaños número 50."
   },
   {
     "id": "photo-54",
@@ -1056,16 +1056,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/54-cumpleanos-50-papa-sentado-con-maricel.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Tus 50 años junto a mamá",
+    "title": "Tus 50 años abrazado a mi mamá",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": false,
-    "message": "Sentado frente a tu torta blanca de fresas mientras mamá recuesta la cabeza con ternura sobre tu hombro."
+    "message": "Sentado frente a tu torta de fresas mientras mi mamá apoya su cabeza en ti con todo el cariño de los años vividos."
   },
   {
     "id": "photo-55",
@@ -1074,18 +1074,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/55-cumpleanos-50-familia-completa-mesa.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Mesa festiva de tus 50 años",
+    "title": "La mesa de tu cumpleaños número 50",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Brindando en casa por tu medio siglo de vida con globos, torta de fresas y toda la familia reunida."
+    "message": "Brindando los cuatro en casa por tu medio siglo de vida, entre globos y torta de fresas."
   },
   {
     "id": "photo-56",
@@ -1094,16 +1094,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/56-cumpleanos-50-abrazo-papa-y-sara.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Abrazo de Sara en tus 50 años",
+    "title": "El abrazo de Sara en tus 50",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
+      "Tú, papá",
       "Sara Sofía"
     ],
     "featured": true,
-    "message": "Sara abrazándote por la cintura con esa sonrisa de niña consentida que nunca pierde cuando está contigo."
+    "message": "Mi hermana abrazándote con esa sonrisa tan tierna que siempre le sale cuando está pegadita a su papá."
   },
   {
     "id": "photo-57",
@@ -1112,16 +1112,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/57-cumpleanos-50-papa-y-antony-junior.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Hombro con hombro en tus 50",
+    "title": "Tú y yo hombro con hombro en tus 50",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Esta foto nuestra la guardo como un tesoro. Padre e hijo sonriendo tranquilos el día de tus 50."
+    "message": "Esta foto nuestra la guardo como un tesoro, viejo. Padre e hijo sonriendo tranquilos la noche de tus 50 años."
   },
   {
     "id": "photo-58",
@@ -1130,16 +1130,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/58-cumpleanos-50-papa-y-maricel-de-pie.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Cómplices de toda la vida",
+    "title": "Mi mamá y tú frente a tu torta",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": false,
-    "message": "Rodeando a mamá con el brazo como el primer día, frente a las copas y los globos de tu cumpleaños."
+    "message": "Rodeando a mi mamá con tu brazo igual que siempre, disfrutando la noche de tu cumpleaños."
   },
   {
     "id": "photo-59",
@@ -1148,16 +1148,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/59-cumpleanos-50-beso-maricel-a-papa.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Beso espontáneo de cumpleaños",
+    "title": "El beso de mi mamá en tus 50 años",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": true,
-    "message": "Cerraste los ojos con esa sonrisa tímida y feliz mientras mamá te daba un beso en la mejilla. Amor puro."
+    "message": "Cerraste los ojos con esa sonrisa tímida y feliz cuando mi mamá te dio un beso en la mejilla. Qué foto tan llena de amor."
   },
   {
     "id": "photo-60",
@@ -1166,16 +1166,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/60-cumpleanos-50-papa-sonrisa-con-familiar.webp",
     "width": 1200,
     "height": 1600,
-    "title": "La sonrisa más grande de la noche",
+    "title": "La carcajada más grande de tus 50",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
+      "Tú, papá",
       "Familiares"
     ],
     "featured": false,
-    "message": "Qué alegría tan contagiosa en esta foto. Rodeado de familia querida y buena energía."
+    "message": "Qué alegría tan contagiosa en tu cara esa noche rodeado de familia que te quiere mucho."
   },
   {
     "id": "photo-61",
@@ -1184,17 +1184,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/61-cumpleanos-50-papa-maricel-y-familiar-1.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Preparando la foto de los tres",
+    "title": "Acomodándonos para la foto en tus 50",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Familiares"
     ],
     "featured": false,
-    "message": "Un segundo antes de mirar al lente, entre risas y globos dorados de celebración."
+    "message": "Un segundito antes de mirar a la cámara, entre globos dorados y charla alegre en casa."
   },
   {
     "id": "photo-62",
@@ -1203,17 +1203,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/62-cumpleanos-50-papa-maricel-y-familiar-2.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Celebrando contigo en casa",
+    "title": "Celebrando en casa tus 50 años",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Familiares"
     ],
     "featured": false,
-    "message": "Abrazado a mamá y a nuestra familiar querida mientras disfrutabas tu noche especial."
+    "message": "Abrazado a mi mamá y a nuestra familiar querida mientras festejábamos tu día especial."
   },
   {
     "id": "photo-63",
@@ -1222,19 +1222,19 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/63-cumpleanos-50-selfie-grupal-familia.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Selfie grupal de los 50 años",
+    "title": "Selfie grupal alrededor de tu torta",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
+      "Yo (Antony Jr.)",
       "Familiares"
     ],
     "featured": false,
-    "message": "Todos apretados para caber en la toma alrededor de la mesa. Las mejores fiestas son así, en casa y sin poses."
+    "message": "Apretaditos para salir todos en mi cámara delante de la torta y los globos. Así son las mejores celebraciones, en casa y sin poses."
   },
   {
     "id": "photo-64",
@@ -1248,10 +1248,10 @@ export const PHOTOS: PhotoItem[] = [
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": true,
-    "message": "El protagonista de nuestra historia mirando a la cámara justo antes de cortar la primera tajada de sus 50 años. Hoy vamos por los 51."
+    "message": "Aquí te veo mirándome justo antes de partir la primera tajada de tus 50 años. Hoy celebramos los 51 con las mismas ganas."
   },
   {
     "id": "photo-65",
@@ -1260,15 +1260,15 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/65-cumpleanos-50-papa-cortando-torta-fresas.webp",
     "width": 900,
     "height": 1600,
-    "title": "Cortando el primer pedazo",
+    "title": "Cortando el primer pedazo de tus 50",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": false,
-    "message": "Concentrado partiendo la torta de fresas mientras todos te aplaudíamos y te cantábamos."
+    "message": "Bien concentrado partiendo tu torta de fresas mientras todos te cantábamos y te aplaudíamos."
   },
   {
     "id": "photo-66",
@@ -1277,16 +1277,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/66-papa-en-hamaca-con-perrito-y-celular.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Mañana en la hamaca con compañía",
+    "title": "Descansando en la hamaca con compañía",
     "dateLabel": "3 de enero de 2026",
     "year": 2026,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
+      "Tú, papá",
       "Luna"
     ],
     "featured": false,
-    "message": "Descansando en tu hamaca verde oliva mientras un perrito se acurruca tranquilo encima de tus piernas."
+    "message": "Tempranito en tu hamaca verde oliva mirando el celular mientras el perrito descansa acurrucado encima de tus piernas."
   },
   {
     "id": "photo-67",
@@ -1295,16 +1295,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/67-papa-en-carretilla-con-abuela-elba-en-el-campo.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Café en carretilla junto a la abuela Elba",
+    "title": "Tinto en carretilla con mi abuela Elba",
     "dateLabel": "3 de enero de 2026",
     "year": 2026,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Abuela Elba"
+      "Tú, papá",
+      "Mi abuela Elba"
     ],
     "featured": true,
-    "message": "Sentado en la carretilla con tu sombrero vueltiao en la rodilla y el pocillo de tinto en la mano, charlando con la abuela Elba en el camino de tierra. Esta foto es pura esencia tuya."
+    "message": "Sentado en la carretilla con tu sombrero vueltiao en la rodilla y el pocillo de café en la mano conversando con mi abuela Elba. Esta foto es pura esencia tuya."
   },
   {
     "id": "photo-68",
@@ -1313,16 +1313,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/68-papa-y-abuela-elba-descanso-en-el-campo-2.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Pausa de la tarde en la finca",
+    "title": "Pausa en la trocha con mi abuela Elba",
     "dateLabel": "3 de enero de 2026",
     "year": 2026,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Abuela Elba"
+      "Tú, papá",
+      "Mi abuela Elba"
     ],
     "featured": false,
-    "message": "Otro ángulo de ese descanso campesino con la abuela Elba y el perro echado al lado después del trabajo."
+    "message": "Otro instante de esa tarde de trabajo en el campo descansando con mi abuela Elba y el perro echado al lado."
   },
   {
     "id": "photo-69",
@@ -1331,16 +1331,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/69-papa-y-antony-jr-balcon-hotel-atacames-horizontal.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Amanecer en el balcón de Atacames",
+    "title": "Amanecer contigo en el balcón de Atacames",
     "dateLabel": "17 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Recién levantados en el balcón frente al mar de Ecuador. Qué ilusión empezar ese viaje juntos."
+    "message": "Recién levantados en el balcón frente al mar de Ecuador. Qué emoción arrancar esas vacaciones juntos."
   },
   {
     "id": "photo-70",
@@ -1349,16 +1349,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/70-papa-y-antony-jr-balcon-piscina-atacames.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Con el mar y las palmeras detrás",
+    "title": "Nosotros dos con las palmeras de Atacames",
     "dateLabel": "17 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Sonriendo en el balcón del hotel con la piscina abajo y el océano Pacífico al fondo en Atacames."
+    "message": "En el balcón del hotel con la piscina abajo y el mar brillante detrás. Qué gusto verte disfrutar ese viaje tan merecido."
   },
   {
     "id": "photo-71",
@@ -1367,15 +1367,15 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/71-papa-caminando-hacia-el-mar-atacames.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Caminando frente al mar de Atacames",
+    "title": "Caminando descalzo hacia el mar",
     "dateLabel": "17 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": true,
-    "message": "Descalzo sobre la arena húmeda mirando el horizonte infinito. Te merecías mil veces este descanso frente al mar, papá."
+    "message": "Caminando tranquilo sobre la arena húmeda mirando el mar inmenso de Atacames. Te merecías mil veces este respiro, papá."
   },
   {
     "id": "photo-72",
@@ -1384,16 +1384,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/72-papa-y-mama-mirador-costa-atacames.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Papá y mamá en el mirador del Pacífico",
+    "title": "Mi mamá y tú en el mirador de Atacames",
     "dateLabel": "17 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": true,
-    "message": "Toda la bahía turquesa de Atacames detrás y ustedes dos abrazados arriba en la loma. Qué regalo verte tan feliz junto a mamá."
+    "message": "Toda la bahía turquesa detrás y ustedes dos abrazados arriba en la loma. Me llena el corazón verte tan feliz con mi mamá."
   },
   {
     "id": "photo-73",
@@ -1402,18 +1402,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/73-familia-completa-selfie-mirador-atacames.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Los cuatro en lo alto de Atacames",
+    "title": "Los cuatro en lo alto frente al mar",
     "dateLabel": "17 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Sol brillante, viento de costa y nuestra familia entera mirando el mar desde lo más alto."
+    "message": "Sol brillante, brisa de playa y nosotros cuatro mirando el Pacífico desde lo alto."
   },
   {
     "id": "photo-74",
@@ -1422,17 +1422,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/74-papa-sonriendo-y-antony-jr-orilla-playa-atacames.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Risa abierta en la orilla del mar",
+    "title": "Tu sonrisa enorme en la orilla del mar",
     "dateLabel": "17 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Antony Jr.",
+      "Tú, papá",
+      "Yo (Antony Jr.)",
       "Sara Sofía"
     ],
     "featured": true,
-    "message": "Tu sonrisa abierta en esta selfie con las olas rompiendo detrás es de mis recuerdos favoritos del 2026."
+    "message": "Verte reír así de abierto conmigo mientras las olas rompen atrás y Sara camina por la orilla es de mis recuerdos favoritos del 2026."
   },
   {
     "id": "photo-75",
@@ -1441,16 +1441,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/75-papa-y-antony-jr-parque-dinosaurios-atacames.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Aventura en el parque temático",
+    "title": "Paseando entre dinosaurios en Atacames",
     "dateLabel": "18 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Caminando entre palmeras y esculturas gigantes de dinosaurios en nuestro segundo día de paseo en Atacames."
+    "message": "Levantando el pulgar detrás tuyo entre palmeras y esculturas gigantes en nuestro segundo día de paseo."
   },
   {
     "id": "photo-76",
@@ -1459,15 +1459,15 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/76-papa-retrato-piscina-elefante-parque-acuatico.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Pulgar arriba en el parque acuático",
+    "title": "Pulgar arriba junto a la piscina",
     "dateLabel": "18 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": true,
-    "message": "Piscina azul, cascada y ese pulgar arriba que siempre haces cuando disfrutas el momento sin complicarte."
+    "message": "Con ese pulgar arriba que siempre haces cuando la estás pasando bien sin complicarte por nada."
   },
   {
     "id": "photo-77",
@@ -1476,16 +1476,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/77-papa-y-mama-abrazados-piscina-elefante.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Abrazados junto a la cascada",
+    "title": "Abrazado a mi mamá junto a la cascada",
     "dateLabel": "18 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": false,
-    "message": "Mamá apoyada en tu pecho junto a la piscina azul. Vacaciones bien ganadas después de tantos meses de trabajo."
+    "message": "Mi mamá recostada en tu hombro junto a la piscina azul. Qué bien se sentía verlos descansar después de tanto trabajo."
   },
   {
     "id": "photo-78",
@@ -1494,16 +1494,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/78-papa-y-mama-piscina-elefante-toma-2.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Segunda postal junto a la piscina",
+    "title": "Postal de ustedes dos bajo las palmeras",
     "dateLabel": "18 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": false,
-    "message": "El puente de madera, las palmeras y ustedes dos disfrutando el sol de la tarde en Ecuador."
+    "message": "Con el puente de madera detrás y esa sonrisa serena que los acompaña siempre en los paseos."
   },
   {
     "id": "photo-79",
@@ -1512,18 +1512,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/79-familia-completa-selfie-gorila-dinosaurio-parque.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Selfie frente al gorila gigante",
+    "title": "Riendo los cuatro frente al gorila",
     "dateLabel": "18 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Riendo como niños frente a la estatua de King Kong y el dinosaurio. Contigo siempre se pasa bueno."
+    "message": "Gozando como niños frente a la estatua gigante de King Kong y el dinosaurio. Contigo todo paseo es diversión."
   },
   {
     "id": "photo-80",
@@ -1537,11 +1537,11 @@ export const PHOTOS: PhotoItem[] = [
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": false,
-    "message": "Con energía y humor levantando el puño mientras mamá te abraza. Qué espíritu tan joven tienes a tus 51."
+    "message": "Levantando el puño con toda la energía mientras mi mamá te abraza. Qué espíritu tan joven tienes, papá."
   },
   {
     "id": "photo-81",
@@ -1550,16 +1550,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/81-papa-y-mama-frente-a-king-kong-pulgar-arriba.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Sonrisa tranquila en el parque",
+    "title": "Sonriendo en el jardín tropical",
     "dateLabel": "18 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": false,
-    "message": "Otra pose divertida en el mismo jardín tropical antes de seguir recorriendo el parque."
+    "message": "Otra foto bonita de ustedes dos antes de seguir caminando por el parque acuático."
   },
   {
     "id": "photo-82",
@@ -1568,19 +1568,19 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/82-familia-y-familiares-restaurante-atacames.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Desayuno costeño en Atacames",
+    "title": "Esperando el desayuno costeño en Atacames",
     "dateLabel": "19 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
+      "Yo (Antony Jr.)",
       "Familiares"
     ],
     "featured": false,
-    "message": "Afuera del restaurante esperando el desayuno esmeraldeño todos juntos antes de bajar otra vez a la playa."
+    "message": "Afuera del restaurante en familia esperando el desayuno esmeraldeño antes de bajar otra vez a la playa."
   },
   {
     "id": "photo-83",
@@ -1589,19 +1589,19 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/83-familia-frente-hotel-el-marques-atacames.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Frente al Hotel El Marqués",
+    "title": "Afuera del Hotel El Marqués",
     "dateLabel": "19 de enero de 2026",
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
+      "Yo (Antony Jr.)",
       "Familiares"
     ],
     "featured": false,
-    "message": "Último día del viaje posando afuera del hotel con las maletas listas y el corazón lleno de recuerdos nuevos."
+    "message": "Despidiendo el último día frente al hotel con la maleta al hombro y el corazón lleno de buenos momentos."
   },
   {
     "id": "photo-84",
@@ -1615,14 +1615,14 @@ export const PHOTOS: PhotoItem[] = [
     "year": 2026,
     "category": "vacaciones-atacames",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr.",
+      "Yo (Antony Jr.)",
       "Familiares"
     ],
     "featured": true,
-    "message": "La foto clásica frente a las letras coloridas de Atacames sobre la arena. Enero de 2026 nos regaló un viaje inolvidable."
+    "message": "La foto clásica frente a las letras de colores sobre la arena de Atacames. Enero de 2026 nos regaló un viaje inolvidable."
   },
   {
     "id": "photo-85",
@@ -1631,17 +1631,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/85-graduacion-antony-jr-con-papa-y-abuela-elba.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Mi grado con papá y la abuela Elba",
+    "title": "Mi graduación contigo y mi abuela Elba",
     "dateLabel": "9 de mayo de 2026",
     "year": 2026,
     "category": "graduacion-y-logros",
     "people": [
-      "Papá Antony",
-      "Antony Jr.",
-      "Abuela Elba"
+      "Tú, papá",
+      "Yo (Antony Jr.)",
+      "Mi abuela Elba"
     ],
     "featured": true,
-    "message": "Con mi diploma de Ingeniero de Sistemas de la Universidad Mariana entre tú y la abuela Elba. Tú llegaste hasta la primaria, pero nos diste alas para llegar a la universidad."
+    "message": "Con mi diploma de Ingeniero de Sistemas de la Universidad Mariana entre tú y mi abuela Elba. Tú solo pudiste hacer la primaria, pero nos diste alas para llegar a la universidad."
   },
   {
     "id": "photo-86",
@@ -1650,17 +1650,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/86-graduacion-antony-jr-con-papa-y-mama.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Los padres del nuevo ingeniero",
+    "title": "Los papás del nuevo ingeniero",
     "dateLabel": "9 de mayo de 2026",
     "year": 2026,
     "category": "graduacion-y-logros",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
-      "Antony Jr."
+      "Tú, papá",
+      "Mi mamá Maricel",
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Este título es más de mamá y tuyo que mío. Cada madrugón tuyo se convirtió en este abrazo."
+    "message": "Este título profesional es más tuyo y de mi mamá que mío. Cada sacrificio tuyo se volvió realidad en este abrazo."
   },
   {
     "id": "photo-87",
@@ -1669,18 +1669,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/87-graduacion-antony-jr-familia-completa.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Familia completa en mi graduación",
+    "title": "Los cuatro celebrando mi graduación",
     "dateLabel": "9 de mayo de 2026",
     "year": 2026,
     "category": "graduacion-y-logros",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Los cuatro frente al arco de globos dorados y negros celebrando mi grado. Qué orgullo sentirlos a mi lado en ese día."
+    "message": "Frente al arco de globos dorados y negros con mi diploma en la mesa. Qué orgullo tan grande sentirte tan feliz por mí."
   },
   {
     "id": "photo-88",
@@ -1689,18 +1689,18 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/88-graduacion-antony-jr-familia-completa-2.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Celebrando el grado en casa",
+    "title": "Con el pastel de mi grado en casa",
     "dateLabel": "9 de mayo de 2026",
     "year": 2026,
     "category": "graduacion-y-logros",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Con el pastel del birrete y el koala graduado en la mesa, rodeado de las tres personas por las que vale luchar."
+    "message": "Con la torta del birrete y el koala graduado, rodeado de las tres personas por las que vale luchar todos los días."
   },
   {
     "id": "photo-89",
@@ -1709,16 +1709,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/89-papa-cargando-a-antony-jr-graduado.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Cargando al hijo ya graduado",
+    "title": "Cuando me cargaste en brazos ya graduado",
     "dateLabel": "9 de mayo de 2026",
     "year": 2026,
     "category": "graduacion-y-logros",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Ya con traje y diploma universitario y todavía tienes la fuerza y la alegría para cargarme en brazos. Mi foto favorita de todo el año."
+    "message": "Ya con traje, corbata y diploma universitario, y todavía tienes la fuerza y la alegría para cargarme como cuando era chiquito. Mi foto favorita del mundo."
   },
   {
     "id": "photo-90",
@@ -1727,17 +1727,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/90-papa-abuela-elba-y-antony-jr-en-el-campo.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Al día siguiente en casa de la abuela",
+    "title": "Al día siguiente del grado en el campo",
     "dateLabel": "10 de mayo de 2026",
     "year": 2026,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Antony Jr.",
-      "Abuela Elba"
+      "Tú, papá",
+      "Yo (Antony Jr.)",
+      "Mi abuela Elba"
     ],
     "featured": true,
-    "message": "Un día después de mi grado volvimos al campo donde la abuela Elba entre flores rojas y casa de barro. Nunca olvidamos nuestras raíces."
+    "message": "Apenas un día después de graduarme volvimos donde mi abuela Elba entre flores rojas y casa de barro. Nunca olvidamos nuestra tierra."
   },
   {
     "id": "photo-91",
@@ -1751,13 +1751,13 @@ export const PHOTOS: PhotoItem[] = [
     "year": 2026,
     "category": "celebraciones-especiales",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
-      "Antony Jr.",
+      "Tú, papá",
+      "Mi mamá Maricel",
+      "Yo (Antony Jr.)",
       "Familiares"
     ],
     "featured": false,
-    "message": "Noche de obsequios y flores en casa. Siempre presente en cada reunión que une a los nuestros."
+    "message": "Noche de regalos y flores en casa. Tú siempre ahí acompañando cada encuentro que une a nuestra gente."
   },
   {
     "id": "photo-92",
@@ -1771,13 +1771,13 @@ export const PHOTOS: PhotoItem[] = [
     "year": 2019,
     "category": "familia-y-hogar",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Un pulgar arriba tuyo mientras almorzábamos fuera en aquel Día de la Madre de 2019. Sara apenas era una niña."
+    "message": "Tu pulgar arriba mientras almorzábamos los cuatro en aquel Día de la Madre de 2019. Qué rápido pasa el tiempo."
   },
   {
     "id": "photo-93",
@@ -1786,16 +1786,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/93-papa-y-antony-jr-bajo-los-arboles-2019.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Abrazo bajo la sombra en 2019",
+    "title": "Abrazándote bajo los árboles en 2019",
     "dateLabel": "27 de junio de 2019",
     "year": 2019,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Antony Jr."
+      "Tú, papá",
+      "Yo (Antony Jr.)"
     ],
     "featured": false,
-    "message": "Yo adolescente con mi camisa vinotinto abrazándote fuerte bajo los árboles. Desde siempre has sido mi refugio."
+    "message": "Yo todavía en el colegio abrazándote fuerte bajo la sombra. Desde siempre has sido mi respaldo y mi amigo."
   },
   {
     "id": "photo-94",
@@ -1804,15 +1804,15 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/94-papa-selfie-piscina-y-montanas-2019.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Entre palmeras y montañas de paseo",
+    "title": "Tu selfie entre palmeras y montañas",
     "dateLabel": "27 de junio de 2019",
     "year": 2019,
     "category": "retratos-de-papa",
     "people": [
-      "Papá Antony"
+      "Tú, papá"
     ],
     "featured": false,
-    "message": "Selfie tuya en la piscina rodeada de cerros áridos y palmeras en aquel paseo soleado de mitad de año."
+    "message": "Una foto tuya en aquel paseo soleado de mitad de año entre cerros altos y palmeras."
   },
   {
     "id": "photo-95",
@@ -1821,16 +1821,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/95-papa-y-mama-junto-al-rio-y-acantilados-2019.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Junto al río y los acantilados",
+    "title": "Mi mamá y tú frente a los peñascos del río",
     "dateLabel": "27 de junio de 2019",
     "year": 2019,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": true,
-    "message": "Qué fotografía tan limpia de mamá y tú frente a los peñascos y el agua del río. Puro aire libre y cariño."
+    "message": "Qué fotografía tan limpia de mi mamá y tú junto al río y las rocas gigantes. Puro aire libre y cariño verdadero."
   },
   {
     "id": "photo-96",
@@ -1839,16 +1839,16 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/96-papa-y-mama-junto-al-rio-y-acantilados-2019-2.webp",
     "width": 1200,
     "height": 1600,
-    "title": "Otro abrazo frente al cañón",
+    "title": "Otro abrazo frente al cañón del río",
     "dateLabel": "27 de junio de 2019",
     "year": 2019,
     "category": "campo-y-naturaleza",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel"
+      "Tú, papá",
+      "Mi mamá Maricel"
     ],
     "featured": false,
-    "message": "Segundos después en la orilla del mismo río, guardando más recuerdos de ese día de sol."
+    "message": "Segundos después en la misma orilla del río guardando otro recuerdo lindo de ustedes dos."
   },
   {
     "id": "photo-97",
@@ -1857,17 +1857,17 @@ export const PHOTOS: PhotoItem[] = [
     "full": "media/fotos/full/97-cumpleanos-50-papa-familia-completa.webp",
     "width": 1600,
     "height": 1200,
-    "title": "Los cuatro celebrando tus 50 años",
+    "title": "Nuestra foto favorita de tus 50 años",
     "dateLabel": "11 de diciembre de 2025",
     "year": 2025,
     "category": "cumpleanos-50",
     "people": [
-      "Papá Antony",
-      "Mamá Maricel",
+      "Tú, papá",
+      "Mi mamá Maricel",
       "Sara Sofía",
-      "Antony Jr."
+      "Yo (Antony Jr.)"
     ],
     "featured": true,
-    "message": "Nuestra foto insignia en casa: tú con tu chaqueta verde oliva abrazándonos a los tres frente a la torta y los globos de tus 50. Ahora vamos por tus 51."
+    "message": "Nuestra foto insignia en casa: tú con tu chaqueta verde oliva abrazando a mi mamá, a Sara y a mí frente a tu torta de 50. Ahora vamos por tus 51."
   }
 ];

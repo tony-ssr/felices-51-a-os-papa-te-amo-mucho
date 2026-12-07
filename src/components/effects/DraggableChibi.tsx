@@ -8,7 +8,6 @@ interface DraggableChibiProps {
   sticker: ChibiStickerData;
   className?: string;
   sizeClass?: string;
-  initialFlipped?: boolean;
   showCaption?: boolean;
 }
 
@@ -35,18 +34,18 @@ export const DraggableChibi: React.FC<DraggableChibiProps> = ({
 
     try {
       confetti({
-        particleCount: 14,
-        spread: 55,
-        startVelocity: 18,
-        scalar: 0.7,
+        particleCount: 16,
+        spread: 60,
+        startVelocity: 20,
+        scalar: 0.75,
         origin: {
           x: Math.max(0.08, Math.min(0.92, clientX / window.innerWidth)),
           y: Math.max(0.1, Math.min(0.9, clientY / window.innerHeight)),
         },
-        colors: ['#fbbf24', '#52b788', '#fb7185', '#fef08a'],
+        colors: ['#FFE07D', '#52B788', '#F28FA4', '#F97316'],
       });
     } catch {
-      // Ignore if reduced motion blocks confetti
+      // Ignore
     }
   };
 
@@ -96,17 +95,17 @@ export const DraggableChibi: React.FC<DraggableChibiProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 4, scale: 0.95 }}
           transition={{ type: 'spring', damping: 18, stiffness: 300 }}
-          className="pointer-events-none absolute -top-16 z-30 w-52 sm:w-60 rounded-2xl border border-amber-200/70 bg-stone-950/90 px-3.5 py-2.5 text-center text-xs sm:text-sm font-medium text-amber-50 shadow-xl backdrop-blur-md"
+          className="pointer-events-none absolute -top-20 z-30 w-52 sm:w-60 rounded-2xl border-[2.5px] border-[#5C3415] bg-[#FFFDF5] px-3.5 py-2.5 text-center text-xs sm:text-sm font-bold text-[#43240D] shadow-[0_4px_0_#5C3415]"
         >
           {sticker.phrases[phraseIdx]}
-          <span className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-amber-200/70 bg-stone-950/90" />
+          <span className="absolute -bottom-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rotate-45 border-b-[2.5px] border-r-[2.5px] border-[#5C3415] bg-[#FFFDF5]" />
         </motion.div>
       )}
 
       <motion.div
         role="button"
         tabIndex={0}
-        aria-label={`${sticker.label}. Toca o arrastra para ver su mensaje`}
+        aria-label={`${sticker.label}. Toca o arrastra para leer su mensaje`}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -122,14 +121,14 @@ export const DraggableChibi: React.FC<DraggableChibiProps> = ({
         animate={
           isGrabbed
             ? { scale: 1.12, rotate: [0, -5, 5, -3, 0] }
-            : { y: [0, -6, 0], rotate: [0, 1.2, 0, -1.2, 0] }
+            : { y: [0, -6, 0], rotate: [0, 1.5, 0, -1.5, 0] }
         }
         transition={
           isGrabbed
             ? { scale: { duration: 0.12 }, rotate: { repeat: Infinity, duration: 0.45 } }
-            : { repeat: Infinity, duration: 4.4, ease: 'easeInOut' }
+            : { repeat: Infinity, duration: 4.2, ease: 'easeInOut' }
         }
-        className={`cursor-grab active:cursor-grabbing ${sizeClass} drop-shadow-[0_12px_20px_rgba(0,0,0,0.35)] transition-filter hover:brightness-105`}
+        className={`cursor-grab active:cursor-grabbing ${sizeClass} sticker-shadow transition-filter hover:brightness-105`}
       >
         <img
           src={assetUrl(sticker.src)}
@@ -140,7 +139,7 @@ export const DraggableChibi: React.FC<DraggableChibiProps> = ({
       </motion.div>
 
       {showCaption && (
-        <span className="mt-1 rounded-full bg-black/35 px-2.5 py-0.5 text-[11px] font-medium text-amber-100/90 backdrop-blur-sm">
+        <span className="mt-1.5 rounded-full border-2 border-[#5C3415] bg-[#FFE07D] px-3 py-0.5 text-[11px] font-bold text-[#43240D] shadow-[0_2px_0_#5C3415]">
           {sticker.label} · ¡Tócame o arrástrame!
         </span>
       )}

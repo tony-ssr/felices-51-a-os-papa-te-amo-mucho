@@ -1,75 +1,44 @@
 import React from 'react';
-import { Coffee, Heart, Music, Sparkles } from 'lucide-react';
-import { CHIBI_STICKERS, DIVIDER_PHRASES } from '../../data/family';
+import { DIVIDER_PHRASES } from '../../data/family';
 import { assetUrl } from '../../utils/assets';
 
 interface SectionDividerProps {
   variant: 0 | 1 | 2 | 3 | 4;
 }
 
-const STYLES = [
-  {
-    bg: 'bg-gradient-to-r from-[#2c1a0e] via-[#1b3a24] to-[#2c1a0e] border-amber-400/25 text-amber-200',
-    chibi: CHIBI_STICKERS.papaCafetero,
-    icon: Coffee,
-  },
-  {
-    bg: 'bg-gradient-to-r from-[#183322] via-[#5c2c16] to-[#183322] border-orange-300/25 text-orange-100',
-    chibi: CHIBI_STICKERS.mamaSara,
-    icon: Heart,
-  },
-  {
-    bg: 'bg-gradient-to-r from-[#4b2314] via-[#1c1917] to-[#4b2314] border-amber-300/25 text-amber-100',
-    chibi: CHIBI_STICKERS.mascotas,
-    icon: Sparkles,
-  },
-  {
-    bg: 'bg-gradient-to-r from-[#1c1917] via-[#4a1d28] to-[#1c1917] border-rose-300/25 text-rose-100',
-    chibi: CHIBI_STICKERS.abrazo,
-    icon: Heart,
-  },
-  {
-    bg: 'bg-gradient-to-r from-[#3f1d28] via-[#1e1b4b] to-[#3f1d28] border-violet-300/25 text-violet-100',
-    chibi: CHIBI_STICKERS.papaMusica,
-    icon: Music,
-  },
+const RIBBON_COLORS = [
+  'bg-[#FFE8A3]',
+  'bg-[#D8F3DC]',
+  'bg-[#E0F2FE]',
+  'bg-[#FAD0D8]',
+  'bg-[#EDE9FE]',
 ];
 
 export const SectionDivider: React.FC<SectionDividerProps> = ({ variant }) => {
-  const cfg = STYLES[variant];
-  const phrases = DIVIDER_PHRASES[variant];
-  const Icon = cfg.icon;
-  const doubled = [...phrases, ...phrases];
+  const items = DIVIDER_PHRASES[variant];
+  const doubled = [...items, ...items];
 
   return (
-    <div className={`relative z-10 overflow-hidden border-y py-3.5 ${cfg.bg}`}>
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-3">
-        <div className="hidden sm:flex shrink-0 items-center gap-2 rounded-full bg-black/30 px-3 py-1 backdrop-blur-sm">
-          <img
-            src={assetUrl(cfg.chibi.src)}
-            alt={cfg.chibi.alt}
-            className="h-9 w-9 object-contain"
-            loading="lazy"
-          />
-          <span className="text-xs font-semibold tracking-wide">{cfg.chibi.label}</span>
-        </div>
-
-        <div className="relative flex-1 overflow-hidden">
-          <div className="animate-marquee items-center gap-8">
-            {doubled.map((phrase, idx) => (
-              <span
-                key={`${variant}-${idx}`}
-                className="inline-flex items-center gap-2.5 whitespace-nowrap text-sm sm:text-base font-medium tracking-wide"
-              >
-                <Icon className="h-4 w-4 shrink-0 text-amber-300" />
-                <span>{phrase}</span>
-                <span aria-hidden="true" className="ml-4 text-amber-400/50">
-                  ✦
-                </span>
-              </span>
-            ))}
+    <div
+      className={`relative z-20 overflow-hidden border-y-[2.5px] border-[#5C3415] py-3 ${RIBBON_COLORS[variant]}`}
+    >
+      <div className="animate-marquee items-center gap-4 px-2">
+        {doubled.map((item, idx) => (
+          <div
+            key={`${variant}-${idx}`}
+            className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-[#5C3415] bg-[#FFFDF5] px-4 py-1.5 shadow-[0_3px_0_#5C3415]"
+          >
+            <img
+              src={assetUrl(item.sticker)}
+              alt=""
+              loading="lazy"
+              className="h-7 w-7 object-contain"
+            />
+            <span className="font-display text-xs sm:text-sm font-bold text-[#43240D]">
+              {item.text}
+            </span>
           </div>
-        </div>
+        ))}
       </div>
     </div>
   );

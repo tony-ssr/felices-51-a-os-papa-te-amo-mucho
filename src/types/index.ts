@@ -7,6 +7,8 @@ export type PhotoCategory =
   | 'familia-y-hogar'
   | 'retratos-de-papa';
 
+export type SeasonMode = 'primavera' | 'verano' | 'otono' | 'invierno';
+
 export interface PhotoItem {
   id: string;
   slug: string;
@@ -47,6 +49,7 @@ export interface SongItem {
   year: string;
   durationSec: number;
   src: string;
+  cover: string;
   accentColor: string;
   genreTag: string;
   dedication: string;
@@ -58,4 +61,11 @@ export interface ChibiStickerData {
   alt: string;
   label: string;
   phrases: string[];
+}
+
+export interface ReasonItem {
+  id: number;
+  category: string;
+  text: string;
+  emoji: string;
 }

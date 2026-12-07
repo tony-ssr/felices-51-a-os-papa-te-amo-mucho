@@ -33,18 +33,18 @@ export const ScrollToTopButton: React.FC = () => {
           initial={{ opacity: 0, scale: 0.7, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.7, y: 18 }}
-          whileHover={{ scale: 1.08 }}
+          whileHover={{ scale: 1.07 }}
           whileTap={{ scale: 0.92 }}
           transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-stone-950/85 text-amber-300 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+          className="campo-btn fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#FFE07D] text-[#43240D]"
         >
-          <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 52 52">
+          <svg className="pointer-events-none absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 52 52">
             <circle
               cx="26"
               cy="26"
               r={radius}
               fill="none"
-              stroke="rgba(255,255,255,0.14)"
+              stroke="rgba(92,52,21,0.18)"
               strokeWidth="3"
             />
             <circle
@@ -52,14 +52,14 @@ export const ScrollToTopButton: React.FC = () => {
               cy="26"
               r={radius}
               fill="none"
-              stroke="#fbbf24"
+              stroke="#15803D"
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={circumference}
               strokeDashoffset={offset}
             />
           </svg>
-          <ArrowUp className="relative z-10 h-5 w-5" />
+          <ArrowUp className="relative z-10 h-5 w-5 stroke-[2.6]" />
         </motion.button>
       )}
     </AnimatePresence>

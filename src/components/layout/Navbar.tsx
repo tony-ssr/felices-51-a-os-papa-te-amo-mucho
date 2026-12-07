@@ -1,19 +1,34 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Coffee, Menu, Music, Pause, Play, X } from 'lucide-react';
-import { useAudioPlayer } from '../../context/AudioContext';
+import confetti from 'canvas-confetti';
+import { Menu, Sparkles, X } from 'lucide-react';
+import type { SeasonMode } from '../../types';
+import { assetUrl } from '../../utils/assets';
+import { SEASON_THEMES } from '../effects/SeasonalLeafCursor';
+
+interface NavbarProps {
+  season: SeasonMode;
+  onCycleSeason: () => void;
+  showCompanions: boolean;
+  onToggleCompanions: () => void;
+}
 
 const NAV_ITEMS = [
   { id: 'inicio', label: 'Inicio' },
-  { id: 'raices', label: 'Raíces y Familia' },
+  { id: 'raices', label: 'Historia' },
   { id: 'galeria', label: 'Fotos' },
   { id: 'videos', label: 'Videos' },
+  { id: 'razones', label: '51 Razones' },
   { id: 'carta', label: 'Carta' },
   { id: 'musica', label: 'Música' },
 ];
 
-export const Navbar: React.FC = () => {
-  const { isPlaying, togglePlay, currentSong } = useAudioPlayer();
+export const Navbar: React.FC<NavbarProps> = ({
+  season,
+  onCycleSeason,
+  showCompanions,
+  onToggleCompanions,
+}) => {
   const [activeId, setActiveId] = useState('inicio');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -29,7 +44,7 @@ export const Navbar: React.FC = () => {
         const el = document.getElementById(item.id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 140) current = item.id;
+          if (rect.top <= 160) current = item.id;
         }
       }
       setActiveId(current);
@@ -43,16 +58,29 @@ export const Navbar: React.FC = () => {
   const scrollToSection = (id: string) => {
     setMobileOpen(false);
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const celebrate = () => {
+    try {
+      confetti({
+        particleCount: 80,
+        spread: 95,
+        origin: { y: 0.2 },
+        colors: ['#FFE07D', '#52B788', '#F28FA4', '#F97316', '#38BDF8'],
+      });
+    } catch {
+      // Ignore
     }
   };
 
+  const seasonTheme = SEASON_THEMES[season];
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-2.5 sm:px-6 sm:pt-3">
+    <header className="fixed inset-x-0 top-0 z-50 px-2.5 pt-2.5 sm:px-5 sm:pt-3">
       <nav
         aria-label="Navegación principal"
-        className="relative mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/15 bg-stone-950/70 px-3.5 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+        className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 overflow-hidden rounded-full border-[2.5px] border-[#5C3415] bg-[#FFFDF5]/95 px-3 py-1.5 shadow-[0_5px_0_#5C3415] backdrop-blur-md"
       >
         <a
           href="#inicio"
@@ -60,24 +88,20 @@ export const Navbar: React.FC = () => {
             e.preventDefault();
             scrollToSection('inicio');
           }}
-          className="flex items-center gap-2.5 text-left"
+          className="flex shrink-0 items-center gap-2 rounded-full bg-[#FFF5CC] px-2.5 py-1 border-2 border-[#5C3415]/30"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 font-display text-base font-extrabold text-stone-950 shadow-md">
-            51
+          <img
+            src={assetUrl('media/chibis/sticker-taza-cafe-sombrero.webp')}
+            alt=""
+            className="h-7 w-7 object-contain"
+          />
+          <span className="font-display text-sm font-bold text-[#43240D]">
+            51 Años ☕
           </span>
-          <div className="leading-tight">
-            <span className="block font-display text-sm sm:text-base font-bold text-amber-50">
-              Papá Antony
-            </span>
-            <span className="flex items-center gap-1 text-[11px] text-emerald-300/90">
-              <Coffee className="h-3 w-3" />
-              <span>1975 · 2026</span>
-            </span>
-          </div>
         </a>
 
-        {/* Enlaces escritorio */}
-        <div className="hidden md:flex items-center gap-1">
+        {/* Enlaces en escritorio */}
+        <div className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const active = activeId === item.id;
             return (
@@ -85,66 +109,82 @@ export const Navbar: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className={`relative rounded-xl px-3 py-1.5 text-sm font-medium transition-colors ${
-                  active ? 'text-stone-950' : 'text-amber-100/85 hover:text-white hover:bg-white/10'
+                className={`relative rounded-full px-3 py-1 text-sm font-display font-semibold transition ${
+                  active
+                    ? 'bg-[#FFE07D] text-[#43240D] border-2 border-[#5C3415]'
+                    : 'text-[#5C3A21] hover:bg-[#FFF5CC]'
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-amber-300 to-amber-400"
-                  />
-                )}
-                <span className="relative z-10">{item.label}</span>
+                {item.label}
               </button>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
+          {/* Selector interactivo de estación del cursor */}
           <button
             type="button"
-            onClick={togglePlay}
-            aria-label={isPlaying ? 'Pausar música' : 'Reproducir música'}
-            className="inline-flex items-center gap-2 rounded-xl border border-amber-300/35 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-100 transition hover:bg-amber-400/25 active:scale-95"
+            onClick={onCycleSeason}
+            title="Cambiar la estación de las hojas del cursor"
+            className="campo-btn inline-flex items-center gap-1 rounded-full px-2.5 sm:px-3 py-1 text-xs font-display font-bold text-[#43240D]"
+            style={{ backgroundColor: seasonTheme.pillBg }}
           >
-            {isPlaying ? <Pause className="h-3.5 w-3.5 text-amber-300" /> : <Play className="h-3.5 w-3.5 text-amber-300" />}
-            <span className="hidden sm:inline max-w-[125px] truncate">{currentSong.title}</span>
-            <Music className={`h-3.5 w-3.5 text-emerald-300 ${isPlaying ? 'animate-pulse' : ''}`} />
+            <span>{seasonTheme.emoji}</span>
+            <span className="hidden sm:inline">{seasonTheme.label}</span>
+          </button>
+
+          {/* Mostrar/Ocultar chibis flotantes */}
+          <button
+            type="button"
+            onClick={onToggleCompanions}
+            title="Mostrar u ocultar compañeritos flotantes"
+            className={`campo-btn hidden sm:inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-display font-bold text-[#43240D] ${
+              showCompanions ? 'bg-[#EDF9F1]' : 'bg-[#FFFDF5]'
+            }`}
+          >
+            <span>🐾</span>
+            <span className="hidden xl:inline">Chibis</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={celebrate}
+            className="campo-btn inline-flex items-center gap-1 rounded-full bg-[#FFE07D] px-3 py-1 text-xs sm:text-sm font-display font-bold text-[#43240D]"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#D97706]" />
+            <span className="hidden sm:inline">¡Celebrar!</span>
+            <span>🌿</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-amber-50 md:hidden active:scale-95"
+            className="campo-btn inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FAD0D8] text-[#43240D] lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
 
-        {/* Barra de progreso de lectura */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-4 bottom-0 h-[2px] overflow-hidden rounded-full bg-white/10"
-        >
+        {/* Barra multicolor de progreso de lectura en el borde inferior */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-5 bottom-0 h-[3px] rounded-full bg-[#F4C95D]/25">
           <div
-            className="h-full bg-gradient-to-r from-amber-300 via-emerald-400 to-rose-400 transition-[width] duration-75"
+            className="h-full rounded-full bg-gradient-to-r from-[#52B788] via-[#F59E0B] to-[#F28FA4] transition-[width] duration-75"
             style={{ width: `${scrollProgress * 100}%` }}
           />
         </div>
       </nav>
 
-      {/* Menú móvil translúcido */}
+      {/* Menú móvil estilo cuento */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.97 }}
+            initial={{ opacity: 0, y: -10, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.97 }}
+            exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ type: 'spring', damping: 24, stiffness: 300 }}
-            className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white/15 bg-stone-950/90 p-3 shadow-2xl backdrop-blur-xl md:hidden"
+            className="campo-card mx-auto mt-2 max-w-md rounded-3xl p-3 lg:hidden"
           >
             <div className="grid grid-cols-2 gap-2">
               {NAV_ITEMS.map((item) => {
@@ -154,16 +194,26 @@ export const Navbar: React.FC = () => {
                     key={item.id}
                     type="button"
                     onClick={() => scrollToSection(item.id)}
-                    className={`rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition ${
+                    className={`rounded-2xl border-2 px-3 py-2 text-left text-sm font-display font-bold transition ${
                       active
-                        ? 'bg-amber-400 text-stone-950'
-                        : 'bg-white/5 text-amber-100 hover:bg-white/15'
+                        ? 'border-[#5C3415] bg-[#FFE07D] text-[#43240D]'
+                        : 'border-[#5C3415]/20 bg-[#FFF9DF] text-[#5C3A21]'
                     }`}
                   >
                     {item.label}
                   </button>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleCompanions();
+                  setMobileOpen(false);
+                }}
+                className="col-span-2 rounded-2xl border-2 border-[#5C3415]/30 bg-[#EDF9F1] px-3 py-2 text-center text-sm font-display font-bold text-[#2D6A4F]"
+              >
+                {showCompanions ? '🐾 Ocultar chibis flotantes' : '🐾 Mostrar chibis flotantes'}
+              </button>
             </div>
           </motion.div>
         )}

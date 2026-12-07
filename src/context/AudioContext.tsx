@@ -111,6 +111,18 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         .then(() => setIsPlaying(true))
         .catch(() => setIsPlaying(false));
     }
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: song.title,
+          artist: song.artist,
+          album: song.album || 'Felices 51 Años, Papá',
+          artwork: [{ src: assetUrl(song.cover), sizes: '400x400', type: 'image/webp' }],
+        });
+      } catch {
+        // Ignore
+      }
+    }
   }, [ensureAudioGraph]);
 
   const next = useCallback(() => {
